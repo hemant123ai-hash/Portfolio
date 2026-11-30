@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemant Sharma Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/*
+VOICE: calm, premium, precise; a generative AI engineer's portfolio
+IDEA: a living neural network runs behind the whole page and reacts to the visitor
+PICTURE: full-screen network of drifting nodes, cursor links, signals pulsing along connections
+COLOUR and TYPE: deep ink ground, cool white text, electric blue with mint signals; Playfair Display + DM Sans
+LAYOUT: sticky nav, hero, then about, skills, experience, projects, education, contact in glass cards
+*/
+:root{color-scheme:dark;--bg:#06080f;--ink:#eef2fb;--mute:#9aa5bd;--line:rgba(160,180,230,.14);--card:rgba(14,19,34,.72);--acc:#6c94ff;--mint:#46e3bf;--chip:rgba(108,148,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 50vh at 85% 10%,rgba(108,148,255,.14),transparent 70%),radial-gradient(50vw 40vh at 0% 100%,rgba(70,227,191,.08),transparent 70%)}
+.wrap{position:relative;z-index:1}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--acc),var(--mint));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:rgba(6,8,15,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:8px;padding:12px max(5vw,16px);flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--mint)}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{position:relative;text-decoration:none;font-size:14px;padding:10px 12px;color:var(--mute);transition:color .3s}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--mint);transform:scaleX(0);transition:transform .35s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on::after{transform:scaleX(1)}
+.band{padding:clamp(64px,10vw,130px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.eyebrow{font-size:14px;color:var(--mint);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--mint)}
+h2{font-size:clamp(34px,4.6vw,54px);line-height:1.06;margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 40px;font-size:17px}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.show .w>span,.w.show>span{transform:none}
+/* hero */
+.hero{min-height:calc(100vh - 62px);display:grid;align-content:center;padding-top:6vh;padding-bottom:12vh}
+.status{display:inline-flex;gap:10px;align-items:center;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(14,19,34,.6);margin-bottom:26px;width:max-content;max-width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(70,227,191,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(70,227,191,0)}100%{box-shadow:0 0 0 0 rgba(70,227,191,0)}}
+h1{font-size:clamp(54px,9.5vw,130px);line-height:.95;margin:0 0 22px;letter-spacing:-.015em}
+h1 .l{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(40px);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .l.it{font-style:italic;color:var(--acc)}
+@keyframes up{to{opacity:1;filter:none;transform:none}}
+.role{font-size:clamp(20px,2.6vw,30px);font-weight:500;margin:0 0 20px;min-height:1.5em}
+.role b{background:linear-gradient(90deg,var(--acc),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--mint);vertical-align:-.12em;margin-left:4px;animation:bl 1s step-end infinite}
+@keyframes bl{50%{opacity:0}}
+.intro{font-size:18px;color:var(--mute);max-width:56ch;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease-out,box-shadow .3s,background .3s}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn.p:hover{box-shadow:0 0 40px -6px var(--acc)}
+.btn.s{border:1px solid var(--line);background:rgba(14,19,34,.6)}
+.btn.s:hover{border-color:var(--acc)}
+.scrollcue{margin-top:60px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.mouse{width:22px;height:34px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--mint);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+/* cards */
+.card{position:relative;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.6vw,30px);overflow:hidden;transition:transform .3s ease-out,border-color .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(108,148,255,.16),transparent 60%)}
+.card:hover{border-color:rgba(108,148,255,.45)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}
+.about p{font-size:17px;margin:0 0 16px;color:#cfd6e6}
+.kv{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;font-size:15px;align-content:start}
+.kv span{color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.facts .card{text-align:left}
+.facts b{display:block;font-family:"Playfair Display",serif;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--ink)}
+.facts span{color:var(--mute);font-size:14px}
+/* skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card h3{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:12px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--acc);display:grid;place-items:center;flex:none;border:1px solid rgba(108,148,255,.25)}
+.ico svg{width:20px;height:20px}
+.d{color:var(--mute);font-size:14px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--chip);border:1px solid rgba(108,148,255,.18);color:#dbe3ff;opacity:0;transform:scale(.6);transition:opacity .45s,transform .55s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s}
+.show .chips span{opacity:1;transform:none}
+.chips span:hover{background:var(--acc);color:#fff}
+/* timeline */
+.tl{position:relative;padding-left:44px}
+.tl::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--line)}
+.tfill{position:absolute;left:14px;top:0;width:2px;height:0;background:linear-gradient(var(--acc),var(--mint))}
+.pulse{position:absolute;left:8px;top:0;width:14px;height:14px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px 4px rgba(70,227,191,.6)}
+.job{margin-bottom:18px}
+.job::after{content:"";position:absolute;left:-36px;top:32px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.job{position:relative;overflow:visible}
+.jh{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.jh h3{margin:0}
+.when{font-size:14px;color:var(--mute);white-space:nowrap}
+.at{color:var(--acc);font-weight:700;margin:2px 0 10px}
+.job ul{margin:0 0 14px;padding-left:18px;color:#c3cbdd;font-size:15px}
+.job li{margin:5px 0}
+.job li::marker{color:var(--mint)}
+.tag{font-family:"DM Sans";font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(70,227,191,.14);color:var(--mint);margin-left:10px;vertical-align:4px}
+/* projects */
+.proj{display:flex;flex-direction:column;min-height:100%}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:13px;color:var(--mute)}
+.proj h3{margin:0 0 8px}
+.proj p{color:var(--mute);font-size:15px;margin:0 0 16px;flex:1}
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(40px,6.5vw,84px)}
+.contact .sub{margin:0 auto 32px}
+.contact .cta{justify-content:center}
+footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:13px;padding:28px 16px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.show{opacity:1;transform:none}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links a{padding:8px 8px;font-size:13px}.facts{grid-template-columns:minmax(0,1fr)}.tl{padding-left:36px}.job::after{left:-28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.w>span,h1 .l,.chips span{opacity:1!important;transform:none!important;filter:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+
+<div class="wrap">
+<nav><div class="in">
+<a class="logo" href="#home">Hemant<span>.</span></a>
+<div class="links" id="links">
+<a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<header class="band" id="home"><div class="in hero">
+<span class="status"><span class="dot"></span>From Himachal Pradesh, India · Open to AI roles worldwide</span>
+<h1 id="name" aria-label="Hemant Sharma">Hemant Sharma</h1>
+<p class="role">I build <b id="typed"></b><span class="cursor" aria-hidden="true"></span></p>
+<p class="intro">Generative AI engineer with nearly 3 years of shipping LLM, RAG and agent features to production. My current focus is healthcare: clinical AI on platforms connected to EMR systems. My skills work in any industry that needs AI.</p>
+<div class="cta"><a class="btn p mag" href="#projects">See my work →</a><a class="btn s mag" href="#contact">Get in touch</a></div>
+<div class="scrollcue"><span class="mouse"></span>Scroll to explore</div>
+</div></header>
+
+<section class="band" id="about"><div class="in">
+<p class="eyebrow rv">About</p>
+<h2 class="split">An engineer who makes AI hold up in the real world.</h2>
+<div class="about" style="margin-top:28px">
+<div class="card rv"><p>I'm an AI engineer from Himachal Pradesh, India. I build the parts of an AI product that have to work in real use: the backend, the retrieval, the guardrails, and the evaluation that proves it works.</p>
+<p>Most recently I've built AI for healthcare platforms used by clinics, doctors and pharmacies in Canada, synced with EMR systems like OSCAR and Juno. Where those systems had no API, I built a Chrome extension so data could still move both ways.</p>
+<p style="margin:0">Next, I'm joining Saffron Solutions in Los Angeles as a generative AI engineer, building AI agents for EMR-connected platforms.</p></div>
+<div class="card rv"><div class="kv">
+<span>Role</span><b>Generative AI engineer</b>
+<span>From</span><b>Himachal Pradesh, India</b>
+<span>Focus</span><b>LLMs, RAG, AI agents</b>
+<span>Domain</span><b>Healthcare and EMR integration</b>
+<span>Education</span><b>Master's in Data Science</b>
+<span>Open to</span><b>AI work in any sector</b>
+</div></div>
+</div>
+<div class="facts">
+<div class="card rv"><b data-n="3">0</b><span>years building with AI</span></div>
+<div class="card rv"><b data-n="2">0</b><span>healthcare platforms shipped on</span></div>
+<div class="card rv"><b data-n="1">0</b><span>IEEE publication</span></div>
+</div>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+<p class="eyebrow rv">Skills</p>
+<h2 class="split">The stack I use to take AI to production.</h2>
+<p class="sub rv">Languages, models, frameworks and tools, grouped by what they do.</p>
+<div class="grid" id="skillGrid"></div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+<p class="eyebrow rv">Experience</p>
+<h2 class="split">Where I've worked and what I built.</h2>
+<p class="sub rv">From teaching data science to shipping clinical AI.</p>
+<div class="tl" id="tl"><div class="tfill" id="tfill"></div><div class="pulse" id="pulse"></div>
+<div class="job card rv">
+<div class="jh"><h3>Generative AI engineer<span class="tag">Joining</span></h3><span class="when">Upcoming</span></div>
+<p class="at">Saffron Solutions · Los Angeles, USA</p>
+<ul><li>Building AI agents and models for healthcare platforms connected to EMR systems.</li></ul>
+</div>
+<div class="job card rv">
+<div class="jh"><h3>Software engineer, data science and AI</h3><span class="when">Apr 2025 – Present</span></div>
+<p class="at">GenicMinds · Noida</p>
+<ul>
+<li>Build LLM product features (chatbots, AI automation) with RAG, embeddings, LangChain, LangGraph and LlamaIndex, integrating OpenAI, Claude, Gemini and locally hosted Ollama models.</li>
+<li>Implement guardrails, structured output validation and fallback checks to improve the accuracy and reliability of AI outputs.</li>
+<li>Train, fine-tune, evaluate and serve ML and NLP models (PyTorch, TensorFlow, Scikit-learn, Hugging Face) behind FastAPI inference APIs.</li>
+<li>Deploy AI services with Docker on AWS; debug inference, API and data-processing issues and validate fixes through testing and evaluation.</li>
+<li>Work on Bimble Pro and OATRX, healthcare platforms for Canadian clinics and pharmacies.</li>
+</ul>
+<div class="chips"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>OpenAI</span><span>Ollama</span><span>Docker</span><span>AWS</span></div>
+</div>
+<div class="job card rv">
+<div class="jh"><h3>Python AI developer</h3><span class="when">Jul 2024 – Apr 2025</span></div>
+<p class="at">DigitIndus Technologies · Mohali</p>
+<ul><li>Developed end-to-end ML workflows: data preprocessing, model development, training, evaluation, REST API integration, inference, testing and deployment.</li><li>Built Python AI applications and backend services with ML, deep learning, NLP and database integrations; collaborated via Git and GitHub.</li></ul>
+</div>
+<div class="job card rv">
+<div class="jh"><h3>Data science trainer</h3><span class="when">Feb 2024 – Jul 2024</span></div>
+<p class="at">PrernaGati and Technology · Mohali</p>
+<ul><li>Taught Python, ML, deep learning and NLP (preprocessing, algorithms, model evaluation); explained model behaviour to non-technical audiences.</li></ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="projects"><div class="in">
+<p class="eyebrow rv">Projects</p>
+<h2 class="split">Selected work.</h2>
+<p class="sub rv">From healthcare AI to agents and research.</p>
+<div class="grid" id="projGrid"></div>
+</div></section>
+
+<section class="band" id="education"><div class="in">
+<p class="eyebrow rv">Education and certifications</p>
+<h2 class="split">From physics to data science.</h2>
+<div class="grid" style="margin-top:36px">
+<div class="card rv"><div class="jh"><h3>Master's degree</h3><span class="when">Sept 2022 – May 2024</span></div><p class="at">Chandigarh University</p><p style="margin:0">Specialization: <b>Data Science</b></p></div>
+<div class="card rv"><div class="jh"><h3>Bachelor's degree</h3><span class="when">Sept 2018 – May 2021</span></div><p class="at">Bihar University</p><p style="margin:0">Specialization: <b>Physics</b></p></div>
+<div class="card rv"><h3>IBM AI Engineering</h3><p class="d">Professional certification</p><div class="chips"><span>Deep learning</span><span>NLP</span><span>AI deployment</span><span>Computer vision</span></div></div>
+<div class="card rv"><h3>IEEE publication</h3><p class="d">Sentiment Analysis of Flipkart Product Reviews using NLP and ML · ICCSC 2024</p><div class="chips"><span>NLP</span><span>Machine learning</span><span>Research</span></div></div>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+<p class="eyebrow rv" style="justify-content:center">Contact</p>
+<h2 class="split">Let's build something intelligent.</h2>
+<p class="sub rv">Healthcare, finance, retail or something new: if it needs LLMs, RAG or agents, I'd like to hear about it.</p>
+<div class="cta rv">
+<a class="btn p mag" href="mailto:hemantsharma78077@gmail.com">hemantsharma78077@gmail.com</a>
+<a class="btn s mag" href="tel:+917018359270">+91 70183 59270</a>
+<a class="btn s mag" href="https://linkedin.com/in/hemant-sharma-1889461aa">LinkedIn</a>
+<a class="btn s mag" href="https://huggingface.co/Hemant0000">Hugging Face</a>
+</div></div></section>
+<footer>© 2026 Hemant Sharma · Generative AI engineer</footer>
+</div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const ic={h:'<path d="M3 12h4l2-6 4 12 2-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',g:'<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',r:'<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',c:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',b:'<rect x="3" y="4" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',m:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 0 1 17 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
+const skills=[['c','Programming languages','What I write code in.',['Python','SQL','JavaScript']],
+['g','LLMs and generative AI','Commercial and self-hosted models.',['OpenAI','Claude','Gemini','LLaMA 2','Ollama','vLLM','Hugging Face Transformers','PEFT / LoRA fine-tuning','Prompt engineering','Structured outputs']],
+['g','AI agents and frameworks','Agents that plan, call tools and stay in bounds.',['AI agents','LangChain','LangGraph','LlamaIndex','Tool calling','Guardrails','n8n']],
+['r','RAG and retrieval','Search that grounds answers in real data.',['Embeddings','Semantic search','Chunking','PostgreSQL pgvector','FAISS','ChromaDB','Qdrant']],
+['h','Healthcare AI','Clinical AI in a regulated domain.',['Clinical summarisation','SOAP notes','Medical transcription','FHIR','OSCAR EMR','Juno EMR','Teleplan','Tenant isolation and auth for sensitive data']],
+['b','Backend and databases','APIs and data that AI products run on.',['FastAPI','Async SQLAlchemy','Pydantic','REST APIs','SOAP APIs','PostgreSQL','MySQL','MongoDB','Stripe','Twilio','Vonage']],
+['m','ML and cloud','Training, tracking and shipping models.',['PyTorch','TensorFlow','Scikit-learn','MLflow','Pandas','NumPy','AWS','Docker','Linux','Git and GitHub','Model serving']],
+['r','Evaluation and quality','Proof that the AI works.',['Output validation','Fine-tuned vs base model evaluation','RAG response evaluation','Testing and debugging inference pipelines']]];
+const chips=a=>a.map((t,i)=>`<span style="transition-delay:${250+i*55}ms">${t}</span>`).join('');
+$('skillGrid').innerHTML=skills.map(s=>`<div class="card rv"><h3><span class="ico"><svg viewBox="0 0 24 24">${ic[s[0]]}</svg></span>${s[1]}</h3><p class="d">${s[2]}</p><div class="chips">${chips(s[3])}</div></div>`).join('');
+const projects=[['h','2025 – Present','Bimble Pro','Multi-tenant AI healthcare platform for clinics: AI assistant, clinical summaries, transcription and SOAP notes, with pgvector semantic search over clinical content. Integrated FHIR, OSCAR EMR, Teleplan, Stripe, Twilio and Vonage.',['FastAPI','OpenAI','Ollama','pgvector','AWS']],
+['c','2025','EMR sync Chrome extension','Moves data between Bimble Pro and EMRs like OSCAR and Juno where their REST and SOAP APIs stop, so both systems stay in sync.',['JavaScript','Chrome APIs','REST','SOAP']],
+['h','2025','OATRX','Platform for clinics and pharmacies supporting patients in opioid agonist treatment (OAT).',['Python','PostgreSQL','Healthcare']],
+['g','2024','Healthcare chatbot with fine-tuned LLaMA 2','Fine-tuned LLaMA 2 with LoRA and built a RAG pipeline (chunking, embeddings, FAISS and ChromaDB) served with vLLM, then measured answer quality against the base model.',['LLaMA 2','LoRA','FAISS','vLLM']],
+['g','2025','Production AI agents','Built and deployed two AI agents for real business use, with RAG, tool-based actions, guardrails and evaluation.',['n8n','OpenAI','Gemini','Claude']],
+['r','2024','Sentiment analysis research','IEEE paper on sentiment analysis of Flipkart product reviews using NLP and machine learning, at ICCSC 2024.',['NLP','Scikit-learn','IEEE']]];
+$('projGrid').innerHTML=projects.map(p=>`<div class="card proj rv"><div class="top"><span class="ico"><svg viewBox="0 0 24 24">${ic[p[0]]}</svg></span><span>${p[1]}</span></div><h3>${p[2]}</h3><p>${p[3]}</p><div class="chips">${chips(p[4])}</div></div>`).join('');
+
+/* hero name, typing, split headings */
+$('name').innerHTML=[...'Hemant Sharma'].map((c,i)=>c===' '?'<br>':`<span class="l${i>6?' it':''}" aria-hidden="true" style="animation-delay:${150+i*70}ms">${c}</span>`).join('');
+const words=['generative AI products.','AI agents for healthcare.','RAG systems that cite sources.','LLM features that ship.'];
+let wi=0,ci=0,del=false;const ty=$('typed');
+function type(){const w=words[wi];ty.textContent=w.slice(0,ci);if(!del&&ci<w.length){ci++;setTimeout(type,55);}else if(!del){del=true;setTimeout(type,1800);}else if(ci>0){ci--;setTimeout(type,25);}else{del=false;wi=(wi+1)%words.length;setTimeout(type,300);}}
+if(RM)ty.textContent=words[0];else setTimeout(type,1300);
+document.querySelectorAll('.split').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="transition-delay:${i*70}ms">${w}</span></span>`).join(' ');});
+
+/* living network */
+const cv=$('net'),x=cv.getContext('2d');let W,H,N=[],sig=[];const mouse={x:-9999,y:-9999};
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+const n=Math.round(Math.min(150,Math.max(45,W*H/8500)));N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+1}));}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999;});
+const D=150;let off=0,lastS=scrollY;
+function fire(n){for(let k=0;k<n;k++){const a=N[Math.floor(Math.random()*N.length)];let best=null,bd=D;for(const b of N){if(b===a)continue;const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<bd&&Math.random()<.6){bd=d;best=b;}}if(best)sig.push({a,b:best,t:0,hop:3});}}
+function step(){x.clearRect(0,0,W,H);const ds=scrollY-lastS;lastS=scrollY;
+for(const p of N){if(!RM){p.x+=p.vx;p.y+=p.vy-ds*.08*(p.r/2);}
+if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+const dx=mouse.x-p.x,dy=mouse.y-p.y,dm=Math.hypot(dx,dy);if(dm<200&&!RM){p.x+=dx/dm*.4;p.y+=dy/dm*.4;}}
+x.lineWidth=1;
+for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<D){x.strokeStyle=`rgba(108,148,255,${(1-d/D)*.38})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+const dm=Math.hypot(mouse.x-a.x,mouse.y-a.y);if(dm<200){x.strokeStyle=`rgba(70,227,191,${(1-dm/200)*.55})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mouse.x,mouse.y);x.stroke();}}
+for(const p of N){const dm=Math.hypot(mouse.x-p.x,mouse.y-p.y);x.fillStyle=dm<200?'#46e3bf':'rgba(170,192,255,.75)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
+if(!RM&&Math.random()<.05)fire(1);
+sig=sig.filter(s=>{s.t+=.025;const px=s.a.x+(s.b.x-s.a.x)*s.t,py=s.a.y+(s.b.y-s.a.y)*s.t;
+const g=x.createRadialGradient(px,py,0,px,py,10);g.addColorStop(0,'rgba(70,227,191,.95)');g.addColorStop(1,'rgba(70,227,191,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,10,0,7);x.fill();
+x.strokeStyle='rgba(70,227,191,.5)';x.beginPath();x.moveTo(s.a.x,s.a.y);x.lineTo(px,py);x.stroke();
+if(s.t>=1){if(s.hop>0){let nb=null,bd=D;for(const c of N){if(c===s.b||c===s.a)continue;const d=Math.hypot(s.b.x-c.x,s.b.y-c.y);if(d<bd&&Math.random()<.7){bd=d;nb=c;}}if(nb){s.a=s.b;s.b=nb;s.t=0;s.hop--;return true;}}return false;}return true;});
+requestAnimationFrame(step);}
+fire(6);requestAnimationFrame(step);
+
+/* reveals, counters, signal bursts */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('show');io.unobserve(e.target);if(!RM)fire(2);
+e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n;let v=0;const tm=setInterval(()=>{n.textContent=++v;if(v>=to)clearInterval(tm);},320);});
+if(e.target.dataset.n){const n=e.target;}}),{threshold:.15});
+document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+document.querySelectorAll('.facts .card').forEach(el=>io.observe(el));
+
+/* scroll: progress, nav, timeline */
+const secs=['about','skills','work','projects','education','contact'].map($),lk=[...document.querySelectorAll('#links a')],tl=$('tl'),tf=$('tfill'),pu=$('pulse');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(max>0?scrollY/max*100:0)+'%';
+let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i;});lk.forEach((a,i)=>a.classList.toggle('on',i===cur));
+const r=tl.getBoundingClientRect(),h=Math.max(0,Math.min(r.height-14,innerHeight*.55-r.top));tf.style.height=h+'px';pu.style.top=h+'px';}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* card spotlight, magnetic buttons */
+if(!RM&&matchMedia('(pointer:fine)').matches){
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');});
+document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});b.addEventListener('pointerleave',()=>{b.style.transform='';});});}
+}
+</script>
+</body>
+</html>
